@@ -1,0 +1,14 @@
+name: docker
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker build -t ghcr.io/lijunhai67890/cloady-xray:latest .
+          docker push ghcr.io/lijunhai67890/cloady-xray:latest
